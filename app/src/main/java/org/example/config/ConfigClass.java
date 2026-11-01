@@ -1,14 +1,19 @@
 package org.example.config;
 
+class Endpoint {
+  private String providerURL = "http://localhost";
+  private String providerPort = "8080";
+  private String providerModel = "gemma4";
+}
+
 public class ConfigClass {
   private String name = "Jenny";
   private String model = "gemma4";
   private String version = "0.0.1";
   private String db_conn = "postresql://postgres";
 
-  private String providerURL = "http://localhost";
-  private String providerPort = "8080";
-  private String providerModel = "gemma4";
+  private Endpoint[] providers;
+
   private Boolean providerStreaming = true;
 
   public ConfigClass() {
@@ -17,6 +22,14 @@ public class ConfigClass {
   public ConfigClass(String name, String model) {
     this.name = name;
     this.model = model;
+  }
+
+  public Endpoint[] getProviders() {
+    return providers;
+  }
+
+  public void setProviders(Endpoint[] providers) {
+    this.providers = providers;
   }
 
   public String getName() {
@@ -49,30 +62,6 @@ public class ConfigClass {
 
   public void setDb_conn(String db_conn) {
     this.db_conn = db_conn;
-  }
-
-  public String getProviderURL() {
-    return providerURL;
-  }
-
-  public void setProviderURL(String providerURL) {
-    this.providerURL = providerURL;
-  }
-
-  public String getProviderPort() {
-    return providerPort;
-  }
-
-  public void setProviderPort(String providerPort) {
-    this.providerPort = providerPort;
-  }
-
-  public String getProviderModel() {
-    return providerModel;
-  }
-
-  public void setProviderModel(String providerModel) {
-    this.providerModel = providerModel;
   }
 
   public Boolean getProviderStreaming() {

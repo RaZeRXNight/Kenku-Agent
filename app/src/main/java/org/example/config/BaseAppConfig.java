@@ -5,6 +5,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.FileSystem;
 import java.nio.file.FileSystems;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Scanner;
 
@@ -96,6 +97,10 @@ class BaseAppConfig {
     System.out.println(String.format("Writting to %s...", ConfigPath));
 
     try {
+      Path parent = ConfigPath.getParent();
+      if (parent != null) {
+        Files.createDirectories(parent);
+      }
       myMapper.writeValue(ConfigPath.toFile(), newConfig);
       return 0;
     } catch (Exception e) {
@@ -158,16 +163,30 @@ class BaseAppConfig {
   }
 
   /**
+   * Deletes the current configuration file.
+   *
+   * @return zero when the file was deleted (or was already absent), otherwise
+   *         non-zero
+   */
+  protected int deleteConfig() {
+    try {
+      Files.deleteIfExists(ConfigPath);
+      return 0;
+    } catch (IOException e) {
+      return 1;
+    }
+  }
+
+  /**
    * @return Returns a zero if successful, or non-zero if unsuccessful.
    */
   public int resetConfig() throws IOException {
     try {
       ConfigClass defaultConfig = new ConfigClass();
-      writeConfig(defaultConfig);
+      return writeConfig(defaultConfig);
     } catch (Exception e) {
       System.out.println(e);
+      return 1;
     }
-
-    return 0;
   }
 }

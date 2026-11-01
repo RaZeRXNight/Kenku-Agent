@@ -18,13 +18,30 @@ public class AppConfig extends BaseAppConfig {
    */
   public int setConfigValue(String field, String value) {
     try {
-      if (field.isBlank() || value.isBlank()) {
+      if (field == null || value == null || field.isBlank() || value.isBlank()) {
         return 1;
       }
 
-      return 0;
+      ConfigClass config = getConfig();
+      switch (field) {
+        case "name" -> config.setName(value);
+        case "model" -> config.setModel(value);
+        case "version" -> config.setVersion(value);
+        case "db_conn" -> config.setDb_conn(value);
+        case "providerStreaming" -> {
+          if (!value.equalsIgnoreCase("true") && !value.equalsIgnoreCase("false")) {
+            return 1;
+          }
+          config.setProviderStreaming(Boolean.valueOf(value));
+        }
+        default -> {
+          return 1;
+        }
+      }
+
+      return writeConfig(config);
     } catch (Exception e) {
-      throw new RuntimeException(e);
+      return 1;
     }
   }
 
@@ -38,6 +55,16 @@ public class AppConfig extends BaseAppConfig {
     } catch (Exception e) {
       throw new FileNotFoundException("Unable to Load Configuration Settings.");
     }
+  }
+
+  /**
+   * Deletes the persisted configuration file.
+   *
+   * @return zero when the file was deleted (or was already absent), otherwise
+   *         non-zero
+   */
+  public int deleteConfig() {
+    return super.deleteConfig();
   }
 
 }

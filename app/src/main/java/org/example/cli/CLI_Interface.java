@@ -1,5 +1,6 @@
 package org.example.cli;
 
+import org.example.cli.Commands.ConfigurationCommands;
 import org.example.cli.Commands.LLM_Conversation;
 import org.example.cli.Commands.RootCommand;
 
@@ -23,6 +24,8 @@ public class CLI_Interface {
     try {
       // LLM Interactions
       rootCommandLine.addSubcommand(new LLM_Conversation());
+      // Configuration CRUD operations
+      rootCommandLine.addSubcommand(new ConfigurationCommands());
       return 0;
     } catch (Exception e) {
       e.printStackTrace();
@@ -32,11 +35,11 @@ public class CLI_Interface {
 
   public int exec() {
     try {
-      rootCommandLine.execute(args);
+      return rootCommandLine.execute(args);
     } catch (Exception e) {
       e.printStackTrace();
+      return 1;
     }
-    return 1;
   }
 
 }
