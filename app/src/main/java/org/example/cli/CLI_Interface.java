@@ -3,25 +3,39 @@ package org.example.cli;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.example.config.ConfigClass;
+import org.example.cli.Commands.LLM_Conversation;
+import org.example.cli.Commands.RootCommand;
+
+import picocli.CommandLine;
+import picocli.CommandLine.Command;
 
 public class CLI_Interface {
-  ConfigClass Settings;
-  Map<String, CommandHandler> CommandList = new HashMap<String, CommandHandler>();
+  Map<String, Command> CommandList = new HashMap<String, Command>();
+  private CommandLine rootCommandLine = new CommandLine(new RootCommand());
+  private String[] args;
 
-  public CLI_Interface(ConfigClass settings) {
-    Settings = settings;
+  public CLI_Interface(String[] args) throws Exception {
+    if (args == null || args.length == 0) {
+      throw new Exception("No Arguments Passed");
+    }
+
+    this.args = args;
+
+    try {
+      // LLM Interactions
+      rootCommandLine.addSubcommand(new LLM_Conversation());
+
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
   }
 
-  public int runCommand(String cmdName, String[] args) {
+  public int exec() {
     try {
-      CommandHandler cmd = CommandList.get(cmdName);
-      if (cmd != null) {
-        cmd.run(args, Settings);
-        return 0;
-      }
+      rootCommandLine.execute(args);
     } catch (Exception e) {
-      // TODO: handle exception
+      e.printStackTrace();
     }
     return 1;
   }

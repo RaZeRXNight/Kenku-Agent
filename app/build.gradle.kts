@@ -26,9 +26,13 @@ dependencies {
 
   implementation(platform("com.fasterxml.jackson:jackson-bom:2.18.3"))
   implementation("com.fasterxml.jackson.core:jackson-databind")
+  implementation("org.jline:jline:4.4.3")
   implementation("info.picocli:picocli:4.7.7")
   annotationProcessor("info.picocli:picocli-codegen:4.7.7")
-  // implementation("org.jline:jline:4.4.3")
+}
+
+tasks.compileJava {
+  options.compilerArgs.add("-Aproject=${project.group}/${project.name}")
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
@@ -46,4 +50,8 @@ application {
 tasks.named<Test>("test") {
   // Use JUnit Platform for unit tests.
   useJUnitPlatform()
+}
+
+tasks.named<JavaExec>("run") {
+  standardInput = System.`in`
 }

@@ -3,33 +3,17 @@
  */
 package org.example;
 
-import org.example.config.AppConfig;
-import org.example.config.ConfigClass;
-import org.example.core.Llama_CPP_Interface;
-
-// import jdk.internal.org.jline.terminal.Terminal;
-// import jdk.internal.org.jline.terminal.TerminalBuilder;
+import org.example.cli.CLI_Interface;
 
 public class App {
 
   public static void main(String[] args) {
-    AppConfig userConfig = new AppConfig();
 
     try {
-      ConfigClass userConfiguration = userConfig.getConfig();
-      // String host = userConfiguration.getProviderURL();
-      // String port = userConfiguration.getProviderPort();
-      // String model = userConfiguration.getProviderModel();
-      // Boolean streaming = userConfiguration.getProviderStreaming();
-      //
-      // Llama_CPP_Interface ollama = new Llama_CPP_Interface(host, port, model,
-      // streaming);
-      // ollama.generateResponse("Hello World!");
-
-      // Terminal terminal = TerminalBuilder.builder().system(true).build();
+      Integer errorCode = new CLI_Interface(args).exec();
+      System.exit(errorCode);
     } catch (Exception e) {
-      // TODO: handle exception
-      System.out.println(e);
+      e.printStackTrace();
       System.exit(1);
     }
 
