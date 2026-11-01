@@ -5,7 +5,7 @@ import java.util.concurrent.Callable;
 
 import org.example.config.AppConfig;
 import org.example.config.ConfigClass;
-import org.example.core.Llama_CPP_Interface;
+import org.example.core.Local_Interfaces.Llama_CPP_Interface;
 
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Parameters;
@@ -20,12 +20,11 @@ public class LLM_Conversation implements Callable<Integer> {
   private String message;
 
   public Integer call() throws Exception {
-    AppConfig userConfig = new AppConfig();
-    ConfigClass userConfiguration = userConfig.getConfig();
-    String host = userConfiguration.getProviderURL();
-    String port = userConfiguration.getProviderPort();
-    String model = userConfiguration.getProviderModel();
-    Boolean streaming = userConfiguration.getProviderStreaming();
+    ConfigClass UserConfig = new AppConfig().getConfig();
+    String host = UserConfig.getProviderURL();
+    String port = UserConfig.getProviderPort();
+    String model = UserConfig.getProviderModel();
+    Boolean streaming = UserConfig.getProviderStreaming();
 
     Llama_CPP_Interface ollama = new Llama_CPP_Interface(host, port, model,
         streaming);

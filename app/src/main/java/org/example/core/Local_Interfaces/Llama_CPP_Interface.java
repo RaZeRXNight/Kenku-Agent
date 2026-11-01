@@ -1,4 +1,4 @@
-package org.example.core;
+package org.example.core.Local_Interfaces;
 
 import java.net.ConnectException;
 import java.net.URI;
@@ -9,6 +9,10 @@ import java.net.http.HttpRequest.BodyPublishers;
 import java.net.http.HttpResponse.BodyHandlers;
 import java.util.List;
 
+import org.example.core.Types.LLMResponseMessage;
+import org.example.core.LLM_Interface;
+import org.example.core.Types.Message;
+
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -16,10 +20,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
  * Ollama_Interface
  */
 public class Llama_CPP_Interface extends LLM_Interface {
-  private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+  private static final ObjectMapper myMapper = new ObjectMapper();
 
   private record ChatRequest(String model, List<Message> messages, Boolean stream) {
   }
+
+  HttpClient client = HttpClient.newHttpClient();
 
   private String path = "/v1/chat/completions";
 
@@ -46,43 +52,16 @@ public class Llama_CPP_Interface extends LLM_Interface {
 
     try {
       String body = createRequestBody();
-      System.out.println(body);
 
       // Build the Client
-      HttpClient client = HttpClient.newHttpClient();
       HttpRequest req = HttpRequest.newBuilder().uri(URI.create(fullURL))
-          .headers("Content-Type", "application/json")
+          .headers("Content-Type", "application/json", "User-Agent", "Kenku Agent")
           .POST(BodyPublishers.ofString(body))
           .build();
 
       // Currently Sequential and Blocking
       HttpResponse<String> response = client.send(req, BodyHandlers.ofString());
-
-      for (String line : response.body().split("\\R")) {
-        if (!line.startsWith("data:")) {
-          continue;
-        }
-
-        String json = line.substring("data:".length()).strip();
-
-        if (json.equals("[DONE]")) {
-          System.out.println();
-          break;
-        }
-        if (json.isEmpty()) {
-          continue;
-        }
-
-        LLMResponseMessage chunk = OBJECT_MAPPER.readValue(json, LLMResponseMessage.class);
-
-        if (chunk.choices() != null) {
-          for (LLMResponseMessage.Choice choice : chunk.choices()) {
-            if (choice.delta() != null && choice.delta().content() != null) {
-              System.out.print(choice.delta().content());
-            }
-          }
-        }
-      }
+      System.out.println(parseLLMResponse(response));
 
     } catch (JsonProcessingException e) {
       System.out.println("Unable to serialize request: " + e.getMessage());
@@ -95,7 +74,39 @@ public class Llama_CPP_Interface extends LLM_Interface {
   }
 
   String createRequestBody() throws JsonProcessingException {
-    return OBJECT_MAPPER.writeValueAsString(new ChatRequest(model, messages, stream));
+    return myMapper.writeValueAsString(new ChatRequest(model, messages, stream));
+  }
+
+  protected String parseLLMResponse(HttpResponse<String> response) throws Exception {
+    String output = "";
+    for (String line : response.body().split("\\R")) {
+      if (!line.startsWith("data:")) {
+        continue;
+      }
+
+      String json = line.substring("data:".length()).strip();
+
+      if (json.equals("[DONE]")) {
+        output += "\n";
+        break;
+      }
+      if (json.isEmpty()) {
+        continue;
+      }
+
+      LLMResponseMessage chunk = myMapper.readValue(json, LLMResponseMessage.class);
+
+      if (chunk.choices() != null) {
+        for (LLMResponseMessage.Choice choice : chunk.choices()) {
+          if (choice.delta() != null && choice.delta().content() != null) {
+            output += choice.delta().content();
+          }
+        }
+      }
+    }
+
+    return output;
+
   }
 
 }

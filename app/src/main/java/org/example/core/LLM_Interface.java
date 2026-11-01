@@ -1,16 +1,9 @@
 package org.example.core;
 
+import java.net.http.HttpResponse;
 import java.util.ArrayList;
 
-class Message {
-  public String role;
-  public String content;
-
-  public Message(String role, String content) {
-    this.role = role;
-    this.content = content;
-  }
-}
+import org.example.core.Types.Message;
 
 class LLMResponse {
 
@@ -54,6 +47,9 @@ public abstract class LLM_Interface {
   }
 
   public void generateResponse(String message) {
+  }
+
+  protected void parseResponse(HttpResponse<String> response) {
   }
 
 }

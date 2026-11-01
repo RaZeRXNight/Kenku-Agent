@@ -1,16 +1,11 @@
 package org.example.cli;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import org.example.cli.Commands.LLM_Conversation;
 import org.example.cli.Commands.RootCommand;
 
 import picocli.CommandLine;
-import picocli.CommandLine.Command;
 
 public class CLI_Interface {
-  Map<String, Command> CommandList = new HashMap<String, Command>();
   private CommandLine rootCommandLine = new CommandLine(new RootCommand());
   private String[] args;
 
@@ -18,17 +13,21 @@ public class CLI_Interface {
     if (args == null || args.length == 0) {
       throw new Exception("No Arguments Passed");
     }
-
     this.args = args;
 
+    rootCommandLine = new CommandLine(new RootCommand());
+    registerCommands();
+  }
+
+  private int registerCommands() {
     try {
       // LLM Interactions
       rootCommandLine.addSubcommand(new LLM_Conversation());
-
+      return 0;
     } catch (Exception e) {
       e.printStackTrace();
+      return 1;
     }
-
   }
 
   public int exec() {
