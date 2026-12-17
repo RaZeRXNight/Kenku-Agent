@@ -12,10 +12,11 @@ public class CLI_Interface {
 
   public CLI_Interface(String[] args) throws Exception {
     if (args == null || args.length == 0) {
+      rootCommandLine.usage(System.out);
       throw new Exception("No Arguments Passed");
     }
-    this.args = args;
 
+    this.args = args;
     rootCommandLine = new CommandLine(new RootCommand());
     registerCommands();
   }
@@ -24,8 +25,10 @@ public class CLI_Interface {
     try {
       // LLM Interactions
       rootCommandLine.addSubcommand(new LLM_Conversation());
+
       // Configuration CRUD operations
       rootCommandLine.addSubcommand(new ConfigurationCommands());
+
       return 0;
     } catch (Exception e) {
       e.printStackTrace();

@@ -44,6 +44,7 @@ java {
 
 application {
   // Define the main class for the application.
+  applicationName = "kenku"
   mainClass = "org.example.App"
 }
 

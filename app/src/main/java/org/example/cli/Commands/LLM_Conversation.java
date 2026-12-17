@@ -21,15 +21,15 @@ public class LLM_Conversation implements Callable<Integer> {
 
   public Integer call() throws Exception {
     ConfigClass UserConfig = new AppConfig().getConfig();
-    // String host = UserConfig.getProviderURL();
-    // String port = UserConfig.getProviderPort();
-    // String model = UserConfig.getProviderModel();
-    Boolean streaming = UserConfig.getProviderStreaming();
-
-    Llama_CPP_Interface ollama = new Llama_CPP_Interface(host, port, model,
-        streaming);
-    ollama.generateResponse(message);
-    // System.out.println("FEATURE NOT IMPLEMENTED YET...");
+//     // String host = UserConfig.getProviderURL();
+//     // String port = UserConfig.getProviderPort();
+//     // String model = UserConfig.getProviderModel();
+//     Boolean streaming = UserConfig.getProviderStreaming();
+//
+//     Llama_CPP_Interface ollama = new Llama_CPP_Interface(host, port, model,
+//         streaming);
+//     ollama.generateResponse(message);
+    System.out.println("FEATURE NOT IMPLEMENTED YET...");
     return 0;
   }
 }

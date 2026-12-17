@@ -10,33 +10,33 @@ import org.jline.terminal.TerminalBuilder;
 
 public class Shell_Interface {
 
-    Terminal terminal;
-    AppConfig userConfig;
+  Terminal terminal;
+  AppConfig userConfig;
 
-    public Shell_Interface(AppConfig userConfig) {
-        try {
-            terminal = TerminalBuilder.builder().system(true).build();
-            this.userConfig = userConfig;
-        } catch (IOException e) {
+  public Shell_Interface(AppConfig userConfig) {
+    try {
+      terminal = TerminalBuilder.builder().system(true).build();
+      this.userConfig = userConfig;
+    } catch (IOException e) {
+      System.out.println(e);
+    }
 
-        }
+  }
+
+  public void ExecuteShell() {
+    try {
+      // Create a Line Reader
+      LineReader reader = LineReaderBuilder.builder().terminal(this.terminal).build();
+
+      // Main Shell Loop
+      while (true) {
+        String line = reader.readLine("> ");
+        terminal.writer().println(line);
+      }
+
+    } catch (Exception e) {
 
     }
 
-    public void ExecuteShell() {
-        try {
-            // Create a Line Reader
-            LineReader reader = LineReaderBuilder.builder().terminal(this.terminal).build();
-
-            // Main Shell Loop
-            while (true) {
-                String line = reader.readLine("> ");
-                terminal.writer().println(line);
-            }
-
-        } catch (Exception e) {
-
-        }
-
-    }
+  }
 }

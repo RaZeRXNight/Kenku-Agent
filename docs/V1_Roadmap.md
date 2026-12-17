@@ -18,9 +18,16 @@ v1 schema.
 
 #### CLI Design
 
+The CLI uses a dependency called picocli. The code is as defined within cli/.
+
+`program_name config`
+
 #### LLM Interface
 
 #### SQL/ORM Choice
+
+The Database is in SQLite for local preference as default, this is for local credentials
+and secrets.
 
 ### Voice Agent
 

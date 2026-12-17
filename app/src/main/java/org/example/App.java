@@ -13,7 +13,6 @@ public class App {
       Integer errorCode = new CLI_Interface(args).exec();
       System.exit(errorCode);
     } catch (Exception e) {
-      e.printStackTrace();
       System.exit(1);
     }
 
